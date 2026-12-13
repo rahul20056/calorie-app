@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s3ch0jETW/PmOh/KEqN6IOxhtkeAuvhUju3CI7sok2A='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y3SAw0BoKwvaqHB85nv5E7g7P6ZfhoPCyitDZBiBmzU='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#18262a" media="(prefers-color-scheme: dark)">
@@ -28,12 +28,16 @@ nav button{background:none;border:0;padding:9px 16px;font:inherit;color:var(--mu
 nav button.on{color:var(--ink);border-color:var(--ac)}
 main{max-width:1400px;margin:0 auto;padding:22px 24px 60px}
 section{display:none}section.on{display:block}
-.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:stretch;margin-bottom:18px}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));align-items:stretch;margin-bottom:18px}
 .cols .card{margin:0}
 .low{display:grid;gap:18px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
 @media(max-width:900px){.low{grid-template-columns:1fr}}
-.fg{display:grid;gap:12px}
-.f2{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.fg{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.fg>*,.cols>.card{min-width:0}
+.f2{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.f2>*{min-width:0}
+.f2.wrap{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.pickwrap,.pick,.pk{min-width:0;max-width:100%}
 .fg .btn{width:100%;margin-top:2px}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--ln);border-radius:14px;padding:3px 6px 3px 11px;margin:0 6px 6px 0;font-size:13px}
 .chip button{background:none;border:0;color:var(--dg);cursor:pointer;font-size:16px;line-height:1;padding:0 4px}
@@ -112,6 +116,36 @@ tr.tot td{font-weight:700;background:var(--tbg);color:var(--ttx);border-top:2px 
 .seg button{flex:1;border:0;background:none;color:var(--mut);font-family:inherit;font-weight:600;font-size:13.5px;padding:9px 6px;border-radius:8px;cursor:pointer}
 .seg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .mseg,#bnav{display:none}
+.ih{display:none!important}
+select[hidden]{display:none!important}
+.pickwrap{margin-top:2px}
+.pk-top{font-size:12px;color:var(--mut);margin:2px 2px 6px;font-weight:600}
+.pick{border:1px solid var(--ln);border-radius:12px;background:var(--bg);max-height:236px;overflow-y:auto;overscroll-behavior:contain}
+.pk{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ln);background:transparent;color:var(--ink);padding:10px 12px;font-family:inherit;font-size:14px;cursor:pointer;min-height:56px}
+.pk:last-child{border-bottom:0}
+.pk:hover{background:color-mix(in srgb,var(--ac2) 7%,transparent)}
+.pk.on{background:color-mix(in srgb,var(--ac2) 13%,transparent);box-shadow:inset 4px 0 0 var(--ac2)}
+.pk:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}
+.pk .av,.ing .av{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:color-mix(in srgb,var(--ac2) 16%,var(--sf));color:var(--ac2)}
+.pk.cb .av{background:color-mix(in srgb,var(--ac) 28%,var(--sf));color:var(--acd)}
+.pk .pb,.ing .pb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pk .pb b,.ing .pb b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk .pb small,.ing .pb small{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk .pb small em,.ing .pb small em{font-style:normal;opacity:.85}
+.pk .un,.ing .un{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--mut);border:1px solid var(--ln);border-radius:10px;padding:2px 9px;background:var(--sf)}
+.pk.on .un{color:var(--bt);background:var(--ac2);border-color:var(--ac2)}
+.pk .un.add{color:var(--ac2);border-color:var(--ac2)}
+.pk mark{background:color-mix(in srgb,var(--ac) 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.ings{display:grid;gap:8px}
+.ing{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--ln);border-left:4px solid var(--ac2);border-radius:12px;background:var(--sf);box-shadow:0 1px 2px color-mix(in srgb,var(--ink) 7%,transparent)}
+.ing .no{flex:0 0 18px;font-size:12px;font-weight:700;color:var(--mut);text-align:center}
+.ing .rm{flex:0 0 36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--dg);font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.ing .rm:hover{background:color-mix(in srgb,var(--dg) 14%,var(--bg));border-color:var(--dg)}
+.ing-empty{border:2px dashed var(--ln);border-radius:12px;padding:18px;text-align:center;color:var(--mut);font-size:14px;line-height:1.5}
+.ing-empty b{color:var(--ink)}
+.pk-empty{padding:18px;text-align:center;color:var(--mut);font-size:14px}
+input[type=search]{margin-bottom:6px}
+#iSeg,#sSeg{max-width:520px}
 .rh{display:none!important}
 .pos{color:var(--okc)}.neg{color:var(--dg)}
 #rDl summary{display:none;cursor:pointer;font-weight:600;padding:2px 0}
@@ -190,9 +224,8 @@ tr.tot td{font-weight:700;background:var(--tbg);color:var(--ttx);border-top:2px 
 <main>
 
 <section id="items">
-  <div class="seg mseg"><button data-v="items" class="on">Items</button><button data-v="combo">Combos</button></div>
-  <div class="g2">
-    <div class="card" data-p="items">
+  <div class="seg" id="iSeg"><button data-v="items" class="on">Items</button><button data-v="combos">Combos</button><button data-v="saved">Saved</button></div>
+  <div data-ip="items"><div class="card" style="max-width:820px">
       <h2 id="itTitle">New item</h2>
       <div class="g" style="margin-bottom:12px">
         <div style="grid-column:span 2"><label>Item name</label><input id="iName" placeholder="Milk, Sabji, Roti…"></div>
@@ -202,24 +235,22 @@ tr.tot td{font-weight:700;background:var(--tbg);color:var(--ttx);border-top:2px 
       <div class="g" id="nutFields"></div>
       <p class="hint">Nutrition values are saved per 1 g / 1 ml. If a pack shows values per 100 g, choose “100 units” above and they are converted for you.</p>
       <div class="row"><button class="btn" id="iSave">Save item</button><button class="btn sec" id="iCancel" style="display:none">Cancel edit</button></div>
-    </div>
-    <div class="card" data-p="items">
-      <div class="row"><h2 class="sp" style="margin:0">Saved items (<span id="iCount">0</span>)</h2><input id="iSearch" placeholder="Search…" style="width:160px"></div>
-      <div class="scroll" style="margin-top:10px"><table id="iTable"></table></div>
-    </div>
-  </div>
-  <div class="card" data-p="combo">
+  </div></div>
+  <div data-ip="combos"><div class="card" style="max-width:820px">
     <h2 id="cTitle">Combos (ready-made meals from your saved items)</h2>
-    <div class="g2">
-      <div>
-        <label>Combo name</label><input id="cName" placeholder="Bhel, Sandwich, Thali…">
-        <div class="row" style="margin-top:12px"><div class="sp"><label>Add ingredient from saved items</label><select id="cPick"></select></div><button class="btn sec" id="cAdd">Add</button></div>
+    <label>Combo name</label><input id="cName" placeholder="Bhel, Sandwich, Thali…">
+        <div class="row" style="margin-top:12px"><div class="sp"><label>Add ingredient: tap an item to add it</label><input id="cPickQ" type="search" placeholder="Search saved items…" autocomplete="off" aria-label="Search saved items"><select id="cPick" hidden></select><div class="pickwrap" id="cPickPick"></div></div></div>
         <div id="cList" style="margin:12px 0"></div>
         <p class="hint">You enter the amount of each ingredient every time you log this combo.</p>
         <div class="row"><button class="btn" id="cSave">Save combo</button><button class="btn sec" id="cCancel" style="display:none">Cancel edit</button></div>
-      </div>
-      <div class="scroll"><table id="cTable"></table></div>
-    </div>
+  </div></div>
+  <div data-ip="saved">
+    <div class="seg" id="sSeg"><button data-v="sitems" class="on">Saved items</button><button data-v="scombos">Saved combos</button></div>
+    <div data-sp="sitems"><div class="card">
+      <div class="row"><h2 class="sp" style="margin:0">Saved items (<span id="iCount">0</span>)</h2><input id="iSearch" placeholder="Search…" style="width:160px"></div>
+      <div class="scroll" style="margin-top:10px"><table id="iTable"></table></div>
+    </div></div>
+    <div data-sp="scombos"><div class="card"><h2>Saved combos</h2><div class="scroll"><table id="cTable"></table></div></div></div>
   </div>
 </section>
 
@@ -231,9 +262,9 @@ tr.tot td{font-weight:700;background:var(--tbg);color:var(--ttx);border-top:2px 
       <h2>Food and drink</h2>
       <div class="fg">
         <div><label>Add as</label><select id="lMode"><option value="item">Single item</option><option value="combo">Combo</option></select></div>
-        <div id="lSingle" class="fg"><div><label>Item</label><select id="lItem"></select></div>
+        <div id="lSingle" class="fg"><div><label>Item</label><input id="lItemQ" type="search" placeholder="Search saved items…" autocomplete="off" aria-label="Search saved items"><select id="lItem" hidden></select><div class="pickwrap" id="lItemPick"></div></div>
         <div><label>Amount (<span id="lUnit">g</span>)</label><input id="lAmt" type="number" min="0" step="any" placeholder="e.g. 250"></div></div>
-        <div id="lComboBox" class="fg" style="display:none"><div><label>Combo</label><select id="lCombo"></select></div>
+        <div id="lComboBox" class="fg" style="display:none"><div><label>Combo</label><input id="lComboQ" type="search" placeholder="Search saved combos…" autocomplete="off" aria-label="Search saved combos"><select id="lCombo" hidden></select><div class="pickwrap" id="lComboPick"></div></div>
         <div id="lComboAmts" class="f2"></div>
         <div><label>Amount of combo eaten (leave blank if you ate all of it)</label><input id="lAte" type="number" min="0" step="any" placeholder="e.g. 50"></div></div>
         <div><label>Date and time</label><input id="lTime" type="datetime-local"></div>
@@ -245,7 +276,7 @@ tr.tot td{font-weight:700;background:var(--tbg);color:var(--ttx);border-top:2px 
       <h2>Exercise</h2>
       <div class="fg">
         <div><label>Exercise (optional)</label><input id="eName" placeholder="Walking, gym, cycling…"></div>
-        <div class="f2"><div><label>Calories burned (kcal)</label><input id="eKcal" type="number" min="0" step="any"></div>
+        <div class="f2 wrap"><div><label>Calories burned (kcal)</label><input id="eKcal" type="number" min="0" step="any"></div>
         <div><label>Date and time</label><input id="eTime" type="datetime-local"></div></div>
         <button class="btn" id="eSave">Save exercise</button>
       </div>
@@ -403,7 +434,7 @@ function hydrate(){S.logs.forEach(l=>{const cb=l.cid&&S.combos.find(c=>c.id===l.
 hydrate();
 /* tabs */
 document.querySelectorAll("#nav button,#bnav button").forEach(b=>b.onclick=()=>show(b.dataset.t));
-function show(t){document.querySelectorAll("#nav button,#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));if(t==="log")renderLog();if(t==="rec")renderRec();if(t==="sync")renderSync();applySeg();if(MQ.matches)window.scrollTo(0,0)}
+function show(t){document.querySelectorAll("#nav button,#bnav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===t));if(t==="log")renderLog();if(t==="rec")renderRec();if(t==="sync")renderSync();applySeg();if(t==="items")applyItemsTabs();if(MQ.matches)window.scrollTo(0,0)}
 $("theme").onclick=()=>{const r=document.documentElement,d=matchMedia("(prefers-color-scheme:dark)").matches;const cur=r.dataset.theme||(d?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark";try{localStorage.setItem(K+"t",r.dataset.theme)}catch(e){}};
 try{const t=localStorage.getItem(K+"t");if(t)document.documentElement.dataset.theme=t}catch(e){}
 
@@ -425,34 +456,61 @@ function renderItems(){renderCombos();
   const q=$("iSearch").value.toLowerCase(),L=S.items.filter(i=>i.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
   $("iCount").textContent=S.items.length;
   $("iTable").innerHTML=L.length?`<tr><th>Item</th>${NUT.map(n=>`<th>${n[1]}<br>/1 ${"g/ml"}</th>`).join("")}<th></th></tr>`+L.map(i=>`<tr><td class="l">${esc(i.name)} <span class="hint">(${esc(i.unit)})</span></td>${NUT.map(([k])=>`<td>${fv(i[k])}</td>`).join("")}<td><button class="btn sec sm" data-e="${esc(i.id)}">Edit</button> <button class="btn dg sm" data-d="${esc(i.id)}">Delete</button></td></tr>`).join(""):`<tr><td class="empty">No items yet. Add your first one on the left.</td></tr>`;
-  $("iTable").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{const i=S.items.find(x=>x.id===b.dataset.e);editId=i.id;$("iName").value=i.name;$("iUnit").value=i.unit;$("iBasis").value="1";NUT.forEach(([k])=>$("n_"+k).value=fv(i[k])||"");$("itTitle").textContent="Edit item";$("iSave").textContent="Update item";$("iCancel").style.display="";scrollTo(0,0)});
+  $("iTable").querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{iTab="items";applyItemsTabs();const i=S.items.find(x=>x.id===b.dataset.e);editId=i.id;$("iName").value=i.name;$("iUnit").value=i.unit;$("iBasis").value="1";NUT.forEach(([k])=>$("n_"+k).value=fv(i[k])||"");$("itTitle").textContent="Edit item";$("iSave").textContent="Update item";$("iCancel").style.display="";scrollTo(0,0)});
   $("iTable").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{ask("Delete “"+((S.items.find(x=>x.id===b.dataset.d)||{}).name||"this item")+"”?\nThis cannot be undone. Past records keep the values they had.",()=>{S.items=S.items.filter(x=>x.id!==b.dataset.d);save();renderItems();toast("Item deleted")})});
 }
 $("iSearch").oninput=renderItems;
 let cSel=[],cEdit=null;
 function clearCombo(){cSel=[];cEdit=null;$("cName").value="";$("cTitle").textContent="Combos (ready-made meals from your saved items)";$("cSave").textContent="Save combo";$("cCancel").style.display="none"}
 $("cCancel").onclick=()=>{clearCombo();renderCombos()};
-$("cAdd").onclick=()=>{const v=$("cPick").value;if(!v)return toast("Add some items first");if(!cSel.includes(v))cSel.push(v);renderCombos()};
+function addIngredient(id){const y=window.scrollY;if(id&&!cSel.includes(id))cSel.push(id);$("cPick").dataset.q="";$("cPickQ").value="";renderCombos();window.scrollTo(window.scrollX,y)}
 $("cSave").onclick=()=>{const name=$("cName").value.trim();if(!name)return toast("Enter a combo name");if(!cSel.length)return toast("Add at least one ingredient");
   if(S.combos.some(c=>c.id!==cEdit&&c.name.toLowerCase()===name.toLowerCase()))return toast("A combo with this name already exists");
   if(cEdit)S.combos=S.combos.map(c=>c.id===cEdit?{id:cEdit,name,items:[...cSel]}:c);else S.combos.push({id:uid(),name,items:[...cSel]});
   hydrate();save();toast(cEdit?"Combo updated":"Combo saved");clearCombo();renderCombos()};
 function renderCombos(){cSel=cSel.filter(id=>S.items.some(i=>i.id===id));
-  $("cPick").innerHTML=[...S.items].filter(i=>!cSel.includes(i.id)).sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<option value="${esc(i.id)}">${esc(i.name)} (${esc(i.unit)})</option>`).join("");
-  $("cList").innerHTML=cSel.length?cSel.map(id=>{const i=S.items.find(x=>x.id===id);return`<span class="chip">${esc(i.name)}<button data-r="${esc(id)}" title="Remove">×</button></span>`}).join(""):'<span class="hint">No ingredients added yet.</span>';
-  $("cList").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{cSel=cSel.filter(x=>x!==b.dataset.r);renderCombos()});
+  renderPick($("cPick"));
+  $("cList").innerHTML=cSel.length?`<div class="pk-top">In this combo · ${cSel.length} ingredient${cSel.length===1?"":"s"}</div><div class="ings">${cSel.map((id,ix)=>{const i=S.items.find(x=>x.id===id);return`<div class="ing"><span class="no">${ix+1}</span><span class="av">${esc(i.name.charAt(0).toUpperCase())}</span><span class="pb"><b>${esc(i.name)}</b><small>${f(i.cal*100,0)} kcal · P ${f(i.pro*100,1)} · C ${f(i.carb*100,1)} · F ${f(i.fat*100,1)} <em>per 100 ${esc(i.unit)}</em></small></span><span class="un">${esc(i.unit)}</span><button type="button" class="rm" data-r="${esc(id)}" aria-label="Remove ${esc(i.name)}" title="Remove">×</button></div>`}).join("")}</div>`:'<div class="ing-empty"><b>No ingredients yet</b><br>Tap an item in the list above to add it to this combo.</div>';
+  $("cList").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const y=window.scrollY;cSel=cSel.filter(x=>x!==b.dataset.r);renderCombos();window.scrollTo(window.scrollX,y)});
   const C=[...S.combos].sort((a,b)=>a.name.localeCompare(b.name));
   $("cTable").innerHTML=C.length?`<tr><th>Combo</th><th>Ingredients</th><th></th></tr>`+C.map(c=>`<tr><td class="l"><b>${esc(c.name)}</b></td><td class="l" style="white-space:normal">${c.items.map(id=>S.items.find(i=>i.id===id)).filter(Boolean).map(i=>esc(i.name)).join(", ")}</td><td><button class="btn sec sm" data-ce="${esc(c.id)}">Edit</button> <button class="btn dg sm" data-cd="${esc(c.id)}">Delete</button></td></tr>`).join(""):'<tr><td class="empty">No combos yet. Build your first one on the left.</td></tr>';
-  $("cTable").querySelectorAll("[data-ce]").forEach(b=>b.onclick=()=>{const c=S.combos.find(x=>x.id===b.dataset.ce);cEdit=c.id;cSel=c.items.filter(id=>S.items.some(i=>i.id===id));$("cName").value=c.name;$("cTitle").textContent="Edit combo";$("cSave").textContent="Update combo";$("cCancel").style.display="";renderCombos();$("cName").scrollIntoView({block:"center"})});
+  $("cTable").querySelectorAll("[data-ce]").forEach(b=>b.onclick=()=>{iTab="combos";applyItemsTabs();const c=S.combos.find(x=>x.id===b.dataset.ce);cEdit=c.id;cSel=c.items.filter(id=>S.items.some(i=>i.id===id));$("cName").value=c.name;$("cTitle").textContent="Edit combo";$("cSave").textContent="Update combo";$("cCancel").style.display="";renderCombos();$("cName").scrollIntoView({block:"center"})});
   $("cTable").querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>ask("Delete the combo “"+((S.combos.find(x=>x.id===b.dataset.cd)||{}).name||"")+"”?\nThis cannot be undone. Meals already logged with it stay.",()=>{S.combos=S.combos.filter(x=>x.id!==b.dataset.cd);if(cEdit===b.dataset.cd)clearCombo();save();renderCombos();toast("Combo deleted")}))}
 
 /* 2. log */
-function fillSel(el,withAll){const cur=el.value;el.innerHTML=(withAll?'<option value="">All items</option>':"")+[...S.items].sort((a,b)=>a.name.localeCompare(b.name)).map(i=>`<option value="${esc(i.id)}">${esc(i.name)} (${esc(i.unit)})</option>`).join("");if(cur)el.value=cur}
-function fillCombo(){const el=$("lCombo"),cur=el.value;el.innerHTML=[...S.combos].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");if(cur)el.value=cur}
+function fillSel(el,withAll){const cur=el.value,L=[...S.items].sort((a,b)=>a.name.localeCompare(b.name));
+  el.innerHTML=(withAll?'<option value="">All items</option>':"")+L.map(i=>`<option value="${esc(i.id)}">${esc(i.name)} (${esc(i.unit)})</option>`).join("");
+  if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;else if(!withAll)el.selectedIndex=-1;
+  if(el.id==="lItem")renderPick(el)}
+function hl(name,q){if(!q)return esc(name);const i=name.toLowerCase().indexOf(q);return i<0?esc(name):esc(name.slice(0,i))+"<mark>"+esc(name.slice(i,i+q.length))+"</mark>"+esc(name.slice(i+q.length))}
+function renderPick(sel){const box=$(sel.id+"Pick");if(!box)return;
+  const q=(sel.dataset.q||"").trim().toLowerCase(),isC=sel.id==="lCombo",add=sel.id==="cPick",noun=isC?"saved combo":"saved item";
+  const all=(isC?[...S.combos]:add?S.items.filter(i=>!cSel.includes(i.id)):[...S.items]).sort((a,b)=>a.name.localeCompare(b.name));
+  const selId=add?"":sel.value,hasSel=!!selId&&all.some(x=>x.id===selId),collapsed=!add&&!q&&hasSel&&sel.dataset.open!=="1";
+  const list=collapsed?all.filter(x=>x.id===selId):q?all.filter(x=>x.name.toLowerCase().includes(q)):all;
+  const old=box.querySelector(".pick"),keep=old?old.scrollTop:0,keepH=box.offsetHeight;if(add&&keepH)box.style.minHeight=keepH+"px";
+  const top=collapsed?`Selected ${isC?"combo":"item"}. Tap it to see all ${all.length}, or just start typing to search.`:list.length===all.length?`${all.length} ${noun}${all.length===1?"":"s"}`:`Showing ${list.length} of ${all.length}`;
+  const rows=list.map(x=>{const on=!add&&x.id===selId,id=esc(x.id),ini=esc(x.name.charAt(0).toUpperCase());
+    if(isC){const nm=x.items.map(k=>S.items.find(i=>i.id===k)).filter(Boolean).map(i=>i.name);
+      return`<button type="button" class="pk cb${on?" on":""}" role="option" aria-selected="${on}" data-id="${id}"><span class="av">${ini}</span><span class="pb"><b>${hl(x.name,q)}</b><small>${nm.length} ingredient${nm.length===1?"":"s"}: ${esc(nm.join(", "))}</small></span><span class="un">${collapsed?"Change":"combo"}</span></button>`}
+    return`<button type="button" class="pk${on?" on":""}" role="option" aria-selected="${on}" data-id="${id}"><span class="av">${ini}</span><span class="pb"><b>${hl(x.name,q)}</b><small>${f(x.cal*100,0)} kcal · P ${f(x.pro*100,1)} · C ${f(x.carb*100,1)} · F ${f(x.fat*100,1)} <em>per 100 ${esc(x.unit)}</em></small></span><span class="un${add?" add":""}">${add?"+ Add":collapsed?"Change":esc(x.unit)}</span></button>`});
+  const empty=all.length===0?(add?"No items left to add":isC?"No saved combos yet. Create one in the Combos tab.":"No saved items yet. Add some in the Items tab."):"No matches";
+  box.innerHTML=`<div class="pk-top">${esc(top)}</div><div class="pick" role="listbox" aria-label="${noun}s">${rows.join("")||`<div class="pk-empty">${empty}</div>`}</div>`;
+  const lb=box.querySelector(".pick");lb.scrollTop=keep;if(add)requestAnimationFrame(()=>{box.style.minHeight=""});
+  lb.querySelectorAll(".pk").forEach(b=>b.onclick=()=>{const id=b.dataset.id,qi=$(sel.id+"Q");
+    if(add){addIngredient(id);return}
+    if(collapsed){sel.dataset.open="1";renderPick(sel);qi.focus();return}
+    const before=sel.value;sel.value=id;sel.dataset.q="";sel.dataset.open="";qi.value="";
+    if(before!==id)sel.dispatchEvent(new Event("change"));renderPick(sel);qi.focus()});
+  lb.addEventListener("keydown",e=>{if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;const r=[...lb.querySelectorAll(".pk")],k=r.indexOf(document.activeElement);if(k<0)return;e.preventDefault();(r[k+(e.key==="ArrowDown"?1:-1)]||r[k]).focus()});
+  const on=lb.querySelector(".pk.on");if(on&&!collapsed){const t=on.offsetTop,bt=t+on.offsetHeight;if(t<lb.scrollTop)lb.scrollTop=t;else if(bt>lb.scrollTop+lb.clientHeight)lb.scrollTop=bt-lb.clientHeight}}
+function fillCombo(){const el=$("lCombo"),cur=el.value;
+  el.innerHTML=[...S.combos].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("");
+  if(cur&&[...el.options].some(o=>o.value===cur))el.value=cur;else el.selectedIndex=-1;renderPick(el)}
 function renderComboAmts(force){fillCombo();const c=S.combos.find(x=>x.id===$("lCombo").value),sig=c?c.id+":"+c.items.join(","):"";
   if(!force&&$("lComboAmts").dataset.sig===sig)return;$("lComboAmts").dataset.sig=sig;
   const L=c?c.items.map(id=>S.items.find(i=>i.id===id)).filter(Boolean):[];
-  $("lComboAmts").innerHTML=L.length?L.map(it=>`<div><label>${esc(it.name)} (${esc(it.unit)})</label><input class="ca" data-id="${esc(it.id)}" type="number" min="0" step="any" placeholder="amount in ${esc(it.unit)}"></div>`).join(""):'<div class="hint" style="grid-column:span 2">No combos yet. Create one in “1. Add items”.</div>'}
+  $("lComboAmts").innerHTML=L.length?L.map(it=>`<div><label>${esc(it.name)} (${esc(it.unit)})</label><input class="ca" data-id="${esc(it.id)}" type="number" min="0" step="any" placeholder="amount in ${esc(it.unit)}"></div>`).join(""):'<div class="hint" style="grid-column:1/-1">'+(S.combos.length?"Pick a combo above to enter the amount of each ingredient.":"No combos yet. Create one in “1. Add items”.")+'</div>'}
 $("lMode").onchange=()=>{const c=$("lMode").value==="combo";$("lSingle").style.display=c?"none":"";$("lComboBox").style.display=c?"":"none";if(c)renderComboAmts();calcLog()};
 $("lCombo").onchange=()=>{renderComboAmts(true);calcLog()};
 $("lComboAmts").addEventListener("input",()=>calcLog());$("lAte").oninput=calcLog;
@@ -605,8 +663,14 @@ $("xImp").onchange=e=>{const fl=e.target.files[0];if(!fl)return;if(fl.size>3e7)r
 
 /* ---------- mobile helpers ---------- */
 const MQ=window.matchMedia?matchMedia("(max-width:700px)"):{matches:false,addEventListener(){}};
-const segState={items:"items",log:"food"};
-function applySeg(){["items","log"].forEach(id=>{const sec=$(id),v=segState[id];sec.querySelectorAll("[data-p]").forEach(p=>p.classList.toggle("mh",p.dataset.p!==v));sec.querySelectorAll(".mseg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))})}
+const segState={log:"food"};
+function applySeg(){["log"].forEach(id=>{const sec=$(id),v=segState[id];sec.querySelectorAll("[data-p]").forEach(p=>p.classList.toggle("mh",p.dataset.p!==v));sec.querySelectorAll(".mseg button").forEach(b=>b.classList.toggle("on",b.dataset.v===v))})}
+let iTab="items",sTab="sitems";
+function applyItemsTabs(){document.querySelectorAll("#items [data-ip]").forEach(p=>p.classList.toggle("ih",p.dataset.ip!==iTab));document.querySelectorAll("#items [data-sp]").forEach(p=>p.classList.toggle("ih",p.dataset.sp!==sTab));
+  document.querySelectorAll("#iSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===iTab));document.querySelectorAll("#sSeg button").forEach(b=>b.classList.toggle("on",b.dataset.v===sTab))}
+$("iSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;iTab=b.dataset.v;applyItemsTabs()};
+$("sSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;sTab=b.dataset.v;applyItemsTabs()};
+applyItemsTabs();
 document.querySelectorAll(".mseg button").forEach(b=>b.onclick=()=>{segState[b.closest("section").id]=b.dataset.v;applySeg()});
 function labelTables(){document.querySelectorAll("main table").forEach(t=>{let H=null;t.querySelectorAll("tr").forEach(tr=>{if(tr.dataset.lb)return;tr.dataset.lb="1";
   const th=tr.querySelectorAll("th");if(th.length){tr.classList.add("hd");H=[...th].map(x=>(x.childNodes[0]?x.childNodes[0].textContent:"").trim());return}
@@ -615,6 +679,11 @@ let lbT=0;new MutationObserver(()=>{cancelAnimationFrame(lbT);lbT=requestAnimati
 function layoutMode(){$("rDl").open=!MQ.matches;applySeg()}
 if(MQ.addEventListener)MQ.addEventListener("change",layoutMode);
 layoutMode();labelTables();
+function bindSearch(sel){const qi=$(sel.id+"Q"),first=()=>$(sel.id+"Pick").querySelector(".pk");
+  qi.addEventListener("input",()=>{sel.dataset.q=qi.value;sel.dataset.open="";renderPick(sel);const lb=$(sel.id+"Pick").querySelector(".pick");if(lb)lb.scrollTop=0});
+  qi.addEventListener("click",()=>{if(!qi.value&&sel.id!=="cPick"&&sel.dataset.open!=="1"){sel.dataset.open="1";renderPick(sel)}});
+  qi.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const f=first();if(f)f.click()}else if(e.key==="ArrowDown"){const f=first();if(f){e.preventDefault();f.focus()}}})}
+["lItem","lCombo","cPick"].forEach(id=>bindSearch($(id)));
 renderItems();
 show("log");
 /* ---------- encrypted sync through a private GitHub folder ---------- */
