@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y3SAw0BoKwvaqHB85nv5E7g7P6ZfhoPCyitDZBiBmzU='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sh1VH7XkIdaEGd9Y/PMAysC0URupDRF7tYEMVduSqJE='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#18262a" media="(prefers-color-scheme: dark)">
@@ -489,7 +489,7 @@ function renderPick(sel){const box=$(sel.id+"Pick");if(!box)return;
   const selId=add?"":sel.value,hasSel=!!selId&&all.some(x=>x.id===selId),collapsed=!add&&!q&&hasSel&&sel.dataset.open!=="1";
   const list=collapsed?all.filter(x=>x.id===selId):q?all.filter(x=>x.name.toLowerCase().includes(q)):all;
   const old=box.querySelector(".pick"),keep=old?old.scrollTop:0,keepH=box.offsetHeight;if(add&&keepH)box.style.minHeight=keepH+"px";
-  const top=collapsed?`Selected ${isC?"combo":"item"}. Tap it to see all ${all.length}, or just start typing to search.`:list.length===all.length?`${all.length} ${noun}${all.length===1?"":"s"}`:`Showing ${list.length} of ${all.length}`;
+  const top=collapsed?`Selected ${isC?"combo":"item"}. Tap it, or the search box, to see all ${all.length} and change it.`:list.length===all.length?`${all.length} ${noun}${all.length===1?"":"s"}`:`Showing ${list.length} of ${all.length}`;
   const rows=list.map(x=>{const on=!add&&x.id===selId,id=esc(x.id),ini=esc(x.name.charAt(0).toUpperCase());
     if(isC){const nm=x.items.map(k=>S.items.find(i=>i.id===k)).filter(Boolean).map(i=>i.name);
       return`<button type="button" class="pk cb${on?" on":""}" role="option" aria-selected="${on}" data-id="${id}"><span class="av">${ini}</span><span class="pb"><b>${hl(x.name,q)}</b><small>${nm.length} ingredient${nm.length===1?"":"s"}: ${esc(nm.join(", "))}</small></span><span class="un">${collapsed?"Change":"combo"}</span></button>`}
@@ -501,7 +501,8 @@ function renderPick(sel){const box=$(sel.id+"Pick");if(!box)return;
     if(add){addIngredient(id);return}
     if(collapsed){sel.dataset.open="1";renderPick(sel);qi.focus();return}
     const before=sel.value;sel.value=id;sel.dataset.q="";sel.dataset.open="";qi.value="";
-    if(before!==id)sel.dispatchEvent(new Event("change"));renderPick(sel);qi.focus()});
+    if(before!==id)sel.dispatchEvent(new Event("change"));renderPick(sel);
+    (sel.id==="lItem"?$("lAmt"):(document.querySelector("#lComboAmts .ca")||$("lAte"))).focus()});
   lb.addEventListener("keydown",e=>{if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;const r=[...lb.querySelectorAll(".pk")],k=r.indexOf(document.activeElement);if(k<0)return;e.preventDefault();(r[k+(e.key==="ArrowDown"?1:-1)]||r[k]).focus()});
   const on=lb.querySelector(".pk.on");if(on&&!collapsed){const t=on.offsetTop,bt=t+on.offsetHeight;if(t<lb.scrollTop)lb.scrollTop=t;else if(bt>lb.scrollTop+lb.clientHeight)lb.scrollTop=bt-lb.clientHeight}}
 function fillCombo(){const el=$("lCombo"),cur=el.value;
