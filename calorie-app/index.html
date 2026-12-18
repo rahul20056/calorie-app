@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sh1VH7XkIdaEGd9Y/PMAysC0URupDRF7tYEMVduSqJE='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-G9qgtORbEZuLrAsdJXd8I3OnqyFiZ9jMUJXphrE5/z0='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#18262a" media="(prefers-color-scheme: dark)">
@@ -345,6 +345,10 @@ input[type=search]{margin-bottom:6px}
 <section id="sync">
   <div class="card" style="max-width:760px"><h2>Sync status</h2><div id="sStat"></div>
     <div class="row"><button class="btn" id="sNow">Sync now</button><button class="btn dg" id="sOff">Disconnect this device</button></div></div>
+  <div class="card" style="max-width:760px"><h2>App version</h2>
+    <p>You are running version <b id="sVer"></b>.</p>
+    <p class="hint">After an update is uploaded to GitHub it can take a minute or two to appear. If the number above is older than expected, tap the button to load the newest version.</p>
+    <button class="btn sec" id="sUpdate">Load the latest version</button></div>
   <div class="card" id="sForm" style="max-width:760px"><h2>Connect this device to GitHub</h2>
     <div class="g" style="margin-bottom:12px">
       <div><label>GitHub username</label><input id="sOwner" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
@@ -780,7 +784,16 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)trigger()}
 addEventListener("focus",()=>trigger());
 addEventListener("online",()=>trigger(true));
 renderBadge();setInterval(renderBadge,30000);
-if("serviceWorker" in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+const APP_VERSION="13";
+$("sVer").textContent=APP_VERSION;
+$("sUpdate").onclick=async()=>{toast("Loading the latest version…");
+  try{if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}
+    if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}
+    if(/^https?:/.test(location.protocol))await fetch(location.href.split("#")[0],{cache:"reload"}).catch(()=>{})}catch(e){}
+  location.reload()};
+if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){const had=!!navigator.serviceWorker.controller;let rl=false;
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}})}
 if(cfg.token){setSt("busy");sync()}
 </script>
 </body>
