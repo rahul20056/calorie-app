@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8zgpZi2j3H5ZADw3VRNU9IAyLW8AwMjj8cTQm6MNamI='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/qBAHw6dfdnSKfoByHdlihAI5Cu3dZ/0eX0xnk8NVAg='; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#18262a" media="(prefers-color-scheme: dark)">
@@ -828,9 +828,13 @@ document.addEventListener("keydown",e=>{
 document.addEventListener("focusin",e=>{const t=e.target;if(!t||!t.matches||!t.matches("input")||NO_NEXT.has(t.id))return;
   if(/^(lItemQ|lComboQ|cPickQ)$/.test(t.id)){t.setAttribute("enterkeyhint","go");return}
   const sc=scopeOf(t);if(!sc)return;const L=fieldsIn(sc);t.setAttribute("enterkeyhint",L.indexOf(t)<L.length-1?"next":(primaryBtn(sc)?"done":"enter"))});
-function centerOnFocus(el){const vv=window.visualViewport,vh=vv?vv.height:innerHeight,top0=vv?vv.offsetTop:0;
-  let tg=el;if(/^(lItemQ|lComboQ|cPickQ)$/.test(el.id)&&el.parentElement){const r=el.parentElement.getBoundingClientRect();if(r.height<vh*.92)tg=el.parentElement}
-  const r=tg.getBoundingClientRect(),delta=(r.top+r.height/2)-(top0+vh/2);if(Math.abs(delta)>8)window.scrollBy({top:delta,behavior:"smooth"})}
+function centerOnFocus(el){const vv=window.visualViewport,top0=vv?vv.offsetTop:0,vh=vv?vv.height:innerHeight,M=10,er=el.getBoundingClientRect();
+  let a=er.top,b=er.bottom;
+  if(/^(lItemQ|lComboQ|cPickQ)$/.test(el.id)){const ls=el.parentElement&&el.parentElement.querySelector(".pick");if(ls)b=Math.min(ls.getBoundingClientRect().bottom,er.bottom+150)}   /* search box + about 2 and a half rows */
+  else{a-=14;b+=14}
+  const lo=top0+M,hi=top0+vh-M;let d=0;
+  if(b>hi+12)d=Math.min(b-hi+6,a-lo);else if(a<lo-12)d=a-lo-6;   /* scroll only as far as needed; never push the box itself off the top */
+  if(Math.abs(d)>4)window.scrollBy({top:d,behavior:"smooth"})}
 let focusT=0;
 document.addEventListener("focusin",e=>{const t=e.target;if(!MQ.matches||!t||!t.matches||!t.matches("input,select"))return;clearTimeout(focusT);focusT=setTimeout(()=>{if(document.activeElement===t)centerOnFocus(t)},350)});
 if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(!MQ.matches)return;const a=document.activeElement;if(a&&a.matches&&a.matches("input,select")){clearTimeout(focusT);focusT=setTimeout(()=>centerOnFocus(a),120)}});
@@ -934,7 +938,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)trigger()}
 addEventListener("focus",()=>trigger());
 addEventListener("online",()=>trigger(true));
 renderBadge();setInterval(renderBadge,30000);
-const APP_VERSION="17";
+const APP_VERSION="18";
 $("sVer").textContent=APP_VERSION;
 $("sUpdate").onclick=async()=>{toast("Loading the latest version…");
   try{if("serviceWorker" in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}
